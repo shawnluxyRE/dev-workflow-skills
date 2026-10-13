@@ -1,0 +1,5 @@
+interface:
+  display_name: "R2-dev-design 架构与接口设计"
+  short_description: "按模块编写设计文档、接口骨架与完整注释，建立黑盒测试并处理设计修订"
+policy:
+  allow_implicit_invocation: false

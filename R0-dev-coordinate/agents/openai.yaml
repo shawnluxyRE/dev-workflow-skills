@@ -1,0 +1,5 @@
+interface:
+  display_name: "R0-dev-coordinate 工作流协调"
+  short_description: "明确运行路径与需求范围，按人工指令协调角色对话、修订传递和验收"
+policy:
+  allow_implicit_invocation: false

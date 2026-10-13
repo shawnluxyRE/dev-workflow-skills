@@ -1,0 +1,5 @@
+interface:
+  display_name: "R4-dev-implement 开发与测试"
+  short_description: "统一检查设计与测试，以主对话和 subagents 完成开发、集成与返修"
+policy:
+  allow_implicit_invocation: false
