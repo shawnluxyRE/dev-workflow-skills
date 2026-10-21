@@ -10,13 +10,13 @@
 
 ## 主要任务
 
-| 任务编号与标题 | 交付结果与关联需求 | 大致修改范围及设计依据 | 依赖 |
+| 任务编号与标题 | 交付结果、关联需求与验证依据 | 大致修改范围及设计依据 | 前置依赖 |
 | --- | --- | --- | --- |
-| T-001 {{task_title}} | {{deliverable_and_requirement_ids}} | {{change_scope_and_design_references}} | {{dependencies}} |
+| T-001 {{task_title}} | {{deliverable_requirement_ids_and_acceptance_or_test_references}} | {{change_scope_and_design_references}} | {{blocking_dependencies}} |
 
 ## 开发顺序与并行条件
 
-{{main_dependencies_parallel_opportunities_and_integration_order}}
+{{suggested_order_write_conflicts_parallel_tasks_integration_order_and_checks}}
 
 ## 验证安排
 

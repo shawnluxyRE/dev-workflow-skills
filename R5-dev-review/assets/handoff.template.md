@@ -7,7 +7,7 @@
 - work_dir：{{work_dir}}
 - 选定需求：{{requirements_path_and_selected_ids}}
 - 验收依据：{{requirements_plan_design_and_R4_handoff_references}}
-- 审查对象：{{reviewed_scope_and_code_version_or_snapshot}}
+- 审查对象：{{baseline_reviewed_scope_and_code_version_or_snapshot}}
 - next_role：{{next_role}}
 
 ## 产物

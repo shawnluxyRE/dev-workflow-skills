@@ -19,13 +19,15 @@
 
 ## 设计说明
 
-{{structure_collaboration_data_flow_and_key_choices}}
+{{structure_collaboration_data_flow_key_choices_and_rationale}}
 
 ## 接口与验证依据
 
 | 接口或符号 | 代码与注释位置 | 关联验收与黑盒用例 |
 | --- | --- | --- |
 | {{interface_name}} | {{code_and_contract_reference}} | {{acceptance_and_test_references}} |
+
+{{test_entrypoints_coverage_isolated_dependencies_and_integration_gaps}}
 
 ## 待决事项
 
