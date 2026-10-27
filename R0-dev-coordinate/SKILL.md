@@ -35,16 +35,20 @@ R1～R5 各使用独立对话；R4 只对应一个主对话，其内部 subagent
 | --- | --- |
 | `project_root` | 用户明确指定的目标项目根目录绝对路径 |
 | `work_id` | 当前需求工作的唯一标识，由 R0 启动时明确给出，各角色和修订使用同一值 |
-| `work_dir` | 当前工作文档目录，确定为 `<project_root>/docs/dev-workflow/<work_id>/` |
+| `work_dir` | 整组需求的工作根目录，确定为 `<project_root>/docs/dev-workflow/<work_id>/` |
+| `req_id` | 需求说明中的编号，如 `REQ-001` |
+| `req_dir` | 单个需求的工作记录目录，确定为 `<work_dir>/<req_id>/` |
 | `design_dir` | 共享模块设计目录，确定为 `<project_root>/docs/design/` |
 | `requirements_path` | 需求说明文件，固定为 `<work_dir>/requirements.md` |
 | 选定需求 | R2～R5 要处理的需求编号；尚未选定时明确标记待选，并列出需要用户决定的范围 |
 
+需求尚未拆解或选定时，`req_id`、`req_dir` 标记待定；明确后列出各编号与目录的对应关系。
+
 运行产物位置：
 
-- R1 的完整需求说明：`<work_dir>/requirements.md`。
-- R3 的概要开发计划：`<work_dir>/plan.md`。
-- R1～R5 的交接单：`<work_dir>/handoff-r1.md` 至 `<work_dir>/handoff-r5.md`。
+- R1 的完整需求说明与交接单：`<work_dir>/requirements.md`、`<work_dir>/handoff-r1.md`。
+- R3 的概要开发计划：`<req_dir>/plan.md`。
+- R2～R5 的交接单：`<req_dir>/handoff-r2.md` 至 `<req_dir>/handoff-r5.md`；其他工作记录也归入对应 `req_dir`。
 - 共享模块设计文档：`<design_dir>/<module>.md`。
 
 根据人工指令选择入口：
@@ -64,10 +68,10 @@ R1～R5 各使用独立对话；R4 只对应一个主对话，其内部 subagent
 
 | 情形 | 传递顺序 | 来源材料 |
 | --- | --- | --- |
-| R3 需要 R2 调整设计或测试 | R3 → R2 → R3，由 R3 核实、继续反馈或更新计划 | `<work_dir>/handoff-r3.md` 的“R2 修订汇总” |
-| R4 需要 R3 调整计划 | R4 → R3 → R4，允许继续往返 | `<work_dir>/handoff-r4.md` 的“R3 修订汇总” |
-| R4 需要 R2 处理设计或测试问题 | R4 → R2 → R4；R4 确认后，经 R2 通知 R3 同步计划，再回交 R4 | `<work_dir>/handoff-r4.md` 的“R2 修订汇总”及相关回复 |
-| R5 提出验收问题 | R5 → R4 → R5，修复与复验未完成时继续往返 | `<work_dir>/handoff-r5.md` 的“R4 修订汇总” |
+| R3 需要 R2 调整设计或测试 | R3 → R2 → R3，由 R3 核实、继续反馈或更新计划 | `<req_dir>/handoff-r3.md` 的“R2 修订汇总” |
+| R4 需要 R3 调整计划 | R4 → R3 → R4，允许继续往返 | `<req_dir>/handoff-r4.md` 的“R3 修订汇总” |
+| R4 需要 R2 处理设计或测试问题 | R4 → R2 → R4；R4 确认后，经 R2 通知 R3 同步计划，再回交 R4 | `<req_dir>/handoff-r4.md` 的“R2 修订汇总”及相关回复 |
+| R5 提出验收问题 | R5 → R4 → R5，修复与复验未完成时继续往返 | `<req_dir>/handoff-r5.md` 的“R4 修订汇总” |
 
 每次转达保留问题编号、结论、依据、异议和待确认事项。给 R2 的单次修订请求明确一个来源及其问题范围。回复不等于问题已解决，确认也不触发自动转发。
 
@@ -80,8 +84,8 @@ R1～R5 各使用独立对话；R4 只对应一个主对话，其内部 subagent
 | 字段 | 必须说明的内容 |
 | --- | --- |
 | 接收角色与 Skill | R1～R5 中的接收角色及对应的显式 Skill 名称 |
-| 运行路径 | `project_root`、`work_id`、`work_dir`、`design_dir` 的具体值 |
-| 需求文件与范围 | `requirements_path` 和选定需求编号；需求分析或待选范围的任务说明相应输入 |
+| 运行路径 | `project_root`、`work_id`、`work_dir`、`design_dir`，以及各选定需求的 `req_dir` 具体值 |
+| 需求文件与范围 | `requirements_path` 和选定的 `req_id`；需求分析或待选范围的任务说明相应输入 |
 | 来源与依据 | 来源角色或用户、问题编号、输入文件绝对路径及栏目；相关代码和测试的路径 |
 | 执行请求 | 本次人工指令要求完成的工作、已确定决定、需回复或确认的事项；额外交付要求也在此说明 |
 

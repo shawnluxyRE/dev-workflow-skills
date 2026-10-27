@@ -1,11 +1,12 @@
-# {{work_id}} 概要开发计划
+# {{work_id}} / {{req_id}} 概要开发计划
 
 <!-- 仅规划指定需求，保留主要任务和依赖；具体执行步骤由 R4 安排。 -->
 
 - 项目：{{project_root}}
 - 工作目录：{{work_dir}}
+- 需求目录：{{req_dir}}
 - 修订与状态：{{revision_and_status}}
-- 需求依据与选定编号：{{requirements_path_revision_and_selected_ids}}
+- 需求依据：{{requirements_path_revision_and_related_ids}}
 - 设计、接口与测试依据：{{design_interface_test_paths_and_revisions}}
 
 ## 主要任务

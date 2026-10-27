@@ -17,9 +17,15 @@ R1～R5 使用独立对话；R4 固定为一个主对话加 subagents。R0 可�
 
 沿用当前需求的 `project_root`、`work_id`、`work_dir`，以指定工作目录为准；默认 `work_dir` 为 `<project_root>/docs/dev-workflow/<work_id>/`。
 
-读取指定的需求说明及选定需求编号、`<work_dir>/plan.md`、`<work_dir>/handoff-r4.md` 和指定交接信息，按选定范围查看模块设计文档、接口与注释、实现代码和测试。模块设计文档默认位于 `<project_root>/docs/design/<module>.md`。验收范围以选定需求为准。
+`requirements_path` 为 `<work_dir>/requirements.md`。
 
-补充用例放在项目测试目录；维护 `<work_dir>/handoff-r5.md`，使用 [交接模板](assets/handoff.template.md) 记录审查范围、验收结论、问题和验证证据。
+`req_id` 为需求说明中的编号，`req_dir` 为 `<work_dir>/<req_id>/`。
+
+每个需求的计划、交接单和其他工作记录保存到对应的 `req_dir`。同一任务或问题涉及多个需求时，只在一个相关需求目录中维护完整记录，其他需求的文档引用该记录的编号和实际路径。
+
+读取 `requirements_path` 中的选定需求、各需求的 `<req_dir>/plan.md`、`<req_dir>/handoff-r4.md` 和指定交接信息，按选定范围查看模块设计文档、接口与注释、实现代码和测试。模块设计文档默认位于 `<project_root>/docs/design/<module>.md`。验收范围以选定需求为准。
+
+补充用例放在项目测试目录；维护 `<req_dir>/handoff-r5.md`，使用 [交接模板](assets/handoff.template.md) 记录审查范围、验收结论、问题和验证证据。
 
 ## 验收审查与测试补漏
 
@@ -37,7 +43,7 @@ R1～R5 使用独立对话；R4 固定为一个主对话加 subagents。R0 可�
 
 ## 问题与复验
 
-需要 R4 处理的问题写入 `<work_dir>/handoff-r5.md` 的“R4 修订汇总”，附依据、预期与实际行为、复现方法和影响。交接与状态约定见 [交接规范](references/handoff.md)。
+需要 R4 处理的问题写入 `<req_dir>/handoff-r5.md` 的“R4 修订汇总”，附依据、预期与实际行为、复现方法和影响。交接与状态约定见 [交接规范](references/handoff.md)。
 
 收到 R4 回复后，核实修复或说明，运行必要的复验与回归验证；确认已解决或继续反馈，并更新问题状态。验收依据仍不明确、必要验证未完成或影响验收的问题未解决时，保留待处理状态。
 

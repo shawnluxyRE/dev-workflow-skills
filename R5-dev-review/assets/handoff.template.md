@@ -1,11 +1,12 @@
-# {{work_id}} R5 验收交接
+# {{work_id}} / {{req_id}} R5 验收交接
 
 <!-- 各栏目可按需要使用短文、列表或表格。 -->
 
 - stage：R5
 - result：{{draft_needs_fix_needs_input_blocked_or_passed}}
 - work_dir：{{work_dir}}
-- 选定需求：{{requirements_path_and_selected_ids}}
+- req_dir：{{req_dir}}
+- 需求依据：{{requirements_path_and_related_ids}}
 - 验收依据：{{requirements_plan_design_and_R4_handoff_references}}
 - 审查对象：{{baseline_reviewed_scope_and_code_version_or_snapshot}}
 - next_role：{{next_role}}

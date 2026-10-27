@@ -51,7 +51,8 @@ R1～R5 使用独立对话；R4 固定为一个主对话加 subagents。R1 保�
 
 ## 产物与交接约定
 
-- `work_dir`：当前需求工作的文档目录，存放需求、计划和交接记录。默认 `<project_root>/docs/dev-workflow/<work_id>/`，其中 `project_root` 为目标项目根目录；需求说明固定为 `<work_dir>/requirements.md`。
+- `work_dir`：整组需求的工作根目录，默认 `<project_root>/docs/dev-workflow/<work_id>/`，其中 `project_root` 为目标项目根目录；`requirements.md` 和 `handoff-r1.md` 保留在工作根目录。
 - `work_id`：当前需求工作的唯一标识，同一工作的各角色、阶段和修订沿用。
+- `req_id` 为需求说明中的编号，如 `REQ-001`；`req_dir` 为 `<work_dir>/<req_id>/`，存放该需求的 `plan.md`、`handoff-r2.md`～`handoff-r5.md` 及其他工作记录，各阶段和修订沿用。共用任务或问题确定归属，其他需求引用编号与实际位置。
 - **设计文档路径**：默认 `<project_root>/docs/design/<module>.md`，按模块维护，跨需求共享。
 - **交接必须有可见输出**：R1～R5 先更新各自的交接文件，再在最终回复中明确接收角色、处理结论、交接文件的实际路径和下一步请求。需要对方确认时，注明等待事项，收到确认后再推进依赖该确认的工作。

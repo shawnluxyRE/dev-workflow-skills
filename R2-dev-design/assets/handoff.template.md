@@ -1,11 +1,12 @@
-# {{work_id}} R2 交接
+# {{work_id}} / {{req_id}} R2 交接
 
 <!-- 各栏目可按需要使用短文、列表或表格。 -->
 
 - stage：R2
 - result：{{draft_ready_needs_input_or_blocked}}
 - work_dir：{{work_dir}}
-- 选定需求：{{requirements_path_and_selected_ids}}
+- req_dir：{{req_dir}}
+- 需求依据：{{requirements_path_and_related_ids}}
 - next_role：{{next_role}}
 
 ## 产物

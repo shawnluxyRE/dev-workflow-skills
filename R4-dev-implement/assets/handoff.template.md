@@ -1,11 +1,12 @@
-# {{work_id}} R4 交接
+# {{work_id}} / {{req_id}} R4 交接
 
 <!-- 各栏目可按需要使用短文、列表或表格。 -->
 
 - stage：R4
 - result：{{draft_ready_needs_input_needs_design_or_blocked}}
 - work_dir：{{work_dir}}
-- 选定需求：{{requirements_path_and_selected_ids}}
+- req_dir：{{req_dir}}
+- 需求依据：{{requirements_path_and_related_ids}}
 - 计划依据：{{plan_path_and_revision}}
 - next_role：{{next_role}}
 

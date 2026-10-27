@@ -17,12 +17,18 @@ R3 将指定需求和设计转成大致可执行的开发计划，具体实现�
 
 确定 `project_root`、`work_id` 和指定工作目录 `work_dir`；默认 `work_dir` 为 `<project_root>/docs/dev-workflow/<work_id>/`。
 
-读取指定的需求说明及选定需求编号、R2 交接单、相关模块设计文档、接口与注释、黑盒测试。模块设计文档默认位于 `<project_root>/docs/design/<module>.md`。
+`requirements_path` 为 `<work_dir>/requirements.md`。
+
+`req_id` 为需求说明中的编号，`req_dir` 为 `<work_dir>/<req_id>/`。
+
+每个需求的计划、交接单和其他工作记录保存到对应的 `req_dir`。同一任务或问题涉及多个需求时，只在一个相关需求目录中维护完整记录，其他需求的文档引用该记录的编号和实际路径。
+
+读取 `requirements_path` 中的选定需求、各需求的 `<req_dir>/handoff-r2.md`、相关模块设计文档、接口与注释、黑盒测试。模块设计文档默认位于 `<project_root>/docs/design/<module>.md`。
 
 | 产物 | 位置 | 模板 |
 | --- | --- | --- |
-| 概要开发计划 | `<work_dir>/plan.md` | [计划模板](assets/plan.template.md) |
-| R3 交接单 | `<work_dir>/handoff-r3.md` | [交接模板](assets/handoff.template.md) |
+| 概要开发计划 | `<req_dir>/plan.md` | [计划模板](assets/plan.template.md) |
+| R3 交接单 | `<req_dir>/handoff-r3.md` | [交接模板](assets/handoff.template.md) |
 
 同一工作的多轮讨论更新当前计划与交接记录，保留用户编辑和有效决定；产物不写入 Skill 目录。
 
@@ -34,11 +40,11 @@ R3 将指定需求和设计转成大致可执行的开发计划，具体实现�
 
 任务依赖记录启动所必需的前置条件；建议顺序、修改冲突、可并行任务、集成顺序与验证写入“开发顺序与并行条件”。局部算法、私有函数、逐文件步骤及 subagents 的具体分工由 R4 决定。
 
-规划可以经过多轮人工讨论，根据反馈更新 `<work_dir>/plan.md`。材料不完整时可先形成草案，未解决事项说明影响范围。
+规划可以经过多轮人工讨论，根据反馈更新 `<req_dir>/plan.md`。材料不完整时可先形成草案，未解决事项说明影响范围。
 
 ## 问题与交接
 
-需要 R2 调整设计或测试时，写入 `<work_dir>/handoff-r3.md` 的“R2 修订汇总”并交回 R2。收到回复后核实，确认或继续反馈，按需更新计划。
+需要 R2 调整设计或测试时，写入 `<req_dir>/handoff-r3.md` 的“R2 修订汇总”并交回 R2。收到回复后核实，确认或继续反馈，按需更新计划。
 
 收到 R4 的规划反馈后，核实并向 R4 回复处理结论和依据，可多轮往返。采纳的调整落实到计划；R2 转来的已获 R4 确认的结论也用于核对和更新计划。具体约定见 [交接规范](references/handoff.md)。
 
