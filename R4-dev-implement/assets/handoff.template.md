@@ -1,6 +1,6 @@
 # {{work_id}} / {{req_id}} R4 交接
 
-<!-- 各栏目可按需要使用短文、列表或表格。 -->
+<!-- 覆盖更新当前状态，不逐轮叠加报告；已关闭、撤回或被替代的记录必须合并到历史摘要。各栏目可用短文、列表或表格。 -->
 
 - stage：R4
 - result：{{draft_ready_needs_input_needs_design_or_blocked}}
@@ -24,9 +24,19 @@
 
 {{implementation_choices_and_confirmed_adjustments}}
 
+## R5 返修汇总
+
+<!-- 仅列当前待处理或待 R5 确认的返修，无则省略本节。 -->
+
+### {{review_issue_id}} {{review_issue_title}}
+
+- 问题依据：{{R5_handoff_reference}}
+- 处理与验证：{{fix_or_response_summary_and_validation}}
+- R5 复验与状态：{{retest_confirmation_or_followup_and_status}}
+
 ## R3 修订汇总
 
-<!-- 有相关问题或修订记录时保留，无则省略本节。 -->
+<!-- 仅列当前未解决或待确认的问题，无则省略本节。 -->
 
 ### {{plan_issue_id}} {{plan_issue_title}}
 
@@ -37,7 +47,7 @@
 
 ## R2 修订汇总
 
-<!-- 有相关问题或修订记录时保留，无则省略本节。区分待处理问题与已自行修正的测试错误，按问题重复以下条目。 -->
+<!-- 仅列当前未解决或待确认的问题，无则省略本节。区分待处理问题与已自行修正、待确认的测试错误。 -->
 
 ### {{issue_id}} {{issue_title}}
 
@@ -51,6 +61,12 @@
 <!-- 记录交接时仍未解决的问题及影响；修订汇总中已有的问题不重复记录，无内容时省略本节。 -->
 
 {{other_open_questions_affected_scope_and_resume_conditions}}
+
+## 历史摘要
+
+<!-- 将已关闭或撤回或被替代的记录合并至不超过 1000 字符，删除原问题编号、旧轮次标题和逐项过程；无历史内容时省略本节。 -->
+
+{{compressed_history_without_original_ids}}
 
 ## 下一步
 
