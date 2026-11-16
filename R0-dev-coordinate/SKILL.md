@@ -20,7 +20,7 @@ R0 可以读取进展、核对产物和准备待发消息；收到 `ready`、`pa
 | 角色 | 职责与边界 | Skill |
 | --- | --- | --- |
 | R1：需求分析拆解 | 结合项目上下文与用户讨论，记录所有拆解后的需求、业务依赖和验收标准，供后续选择范围 | `$R1-dev-analyze` |
-| R2：架构与接口设计 | 按选定需求编写共享模块设计文档、接口骨架及完整注释，再编写黑盒测试；处理设计与测试修订，不提供具体业务实现 | `$R2-dev-design` |
+| R2：架构与接口设计 | 按选定需求编写共享的整体与模块设计文档、接口骨架及完整注释，再编写黑盒测试；处理设计与测试修订，不提供具体业务实现 | `$R2-dev-design` |
 | R3：概要开发规划 | 根据指定需求和 R2 产物安排主要任务、依赖、开发顺序与验证方向；处理规划反馈，具体执行安排交给 R4 | `$R3-dev-plan` |
 | R4：开发与测试 | 检查设计与测试可行性，由一个主对话组织 subagents 完成实现、测试和集成；反馈计划或设计问题，处理 R5 返回的问题 | `$R4-dev-implement` |
 | R5：验收审查与测试补漏 | 独立审查实现、补充测试、提出问题并复验；代码修改仅限补充测试，业务缺陷交给 R4 修复 | `$R5-dev-review` |
@@ -38,7 +38,7 @@ R1～R5 各使用独立对话；R4 只对应一个主对话，其内部 subagent
 | `work_dir` | 整组需求的工作根目录，确定为 `<project_root>/docs/dev-workflow/<work_id>/` |
 | `req_id` | 需求说明中的编号，如 `REQ-001` |
 | `req_dir` | 单个需求的工作记录目录，确定为 `<work_dir>/<req_id>/` |
-| `design_dir` | 共享模块设计目录，确定为 `<project_root>/docs/design/` |
+| `design_dir` | 共享设计目录，确定为 `<project_root>/docs/design/` |
 | `requirements_path` | 需求说明文件，固定为 `<work_dir>/requirements.md` |
 | 选定需求 | R2～R5 要处理的需求编号；尚未选定时明确标记待选，并列出需要用户决定的范围 |
 
@@ -49,7 +49,7 @@ R1～R5 各使用独立对话；R4 只对应一个主对话，其内部 subagent
 - R1 的完整需求说明与交接单：`<work_dir>/requirements.md`、`<work_dir>/handoff-r1.md`。
 - R3 的概要开发计划：`<req_dir>/plan.md`。
 - R2～R5 的交接单：`<req_dir>/handoff-r2.md` 至 `<req_dir>/handoff-r5.md`；其他工作记录也归入对应 `req_dir`。
-- 共享模块设计文档：`<design_dir>/<module>.md`。
+- 共享设计文档：整体设计为 `<design_dir>/architecture.md`，模块设计为 `<design_dir>/<module>.md`。
 
 根据人工指令选择入口：
 

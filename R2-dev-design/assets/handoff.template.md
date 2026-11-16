@@ -11,7 +11,7 @@
 
 ## 产物
 
-{{module_design_interface_test_paths_versions_and_changes}}
+{{architecture_module_design_interface_test_paths_versions_and_changes}}
 
 ## 验证证据
 
