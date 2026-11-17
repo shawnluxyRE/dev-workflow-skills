@@ -48,7 +48,7 @@ R1～R5 各使用独立对话；R4 只对应一个主对话，其内部 subagent
 
 - R1 的完整需求说明与交接单：`<work_dir>/requirements.md`、`<work_dir>/handoff-r1.md`。
 - R3 的概要开发计划：`<req_dir>/plan.md`。
-- R2～R5 的交接单：`<req_dir>/handoff-r2.md` 至 `<req_dir>/handoff-r5.md`；其他工作记录也归入对应 `req_dir`。
+- R2～R5 的交接单：`<req_dir>/handoff-r2.md` 至 `<req_dir>/handoff-r5.md`；额外文件按角色归入 `<req_dir>/evidence/Rn/`（`Rn` 为 R2～R5）。
 - 共享设计文档：整体设计为 `<design_dir>/architecture.md`，模块设计为 `<design_dir>/<module>.md`。
 
 根据人工指令选择入口：
