@@ -36,6 +36,16 @@
 - 处理请求：{{requested_action_or_clarification}}
 - R4 回复与 R5 复验：{{response_retest_confirmation_or_followup_and_status}}
 
+## R2 修订汇总
+
+<!-- 仅列需要 R2 澄清或修订、仍未解决或待确认的问题，无则省略本节。 -->
+
+### {{issue_id}} {{issue_title}}
+
+- 依据与验收影响：{{requirement_design_or_test_reference_and_impact}}
+- 澄清或修订请求：{{question_or_requested_revision}}
+- 处理结论与状态：{{resolution_and_status}}
+
 ## 待决事项
 
 <!-- 记录交接时仍未解决的问题及影响；修订汇总中已有的问题不重复记录，无内容时省略本节。 -->
