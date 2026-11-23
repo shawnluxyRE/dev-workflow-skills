@@ -1,0 +1,5 @@
+interface:
+  display_name: "R3-dev-design 整体设计维护与模块设计评审"
+  short_description: "调用 EGM Draft 编写模块设计与 sitemap，按用户指示评审后维护整体设计"
+policy:
+  allow_implicit_invocation: false

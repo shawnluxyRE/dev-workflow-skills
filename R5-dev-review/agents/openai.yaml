@@ -1,5 +1,5 @@
 interface:
-  display_name: "R5-dev-review 验收审查与测试补漏"
-  short_description: "独立验收实现并补充测试，记录修订问题、交回开发修复并复验"
+  display_name: "R5-dev-review 验收审查"
+  short_description: "独立验收并核实问题证据，保持项目代码和测试只读，反馈问题并复验"
 policy:
   allow_implicit_invocation: false

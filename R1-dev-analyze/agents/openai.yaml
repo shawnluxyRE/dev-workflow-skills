@@ -1,5 +1,5 @@
 interface:
   display_name: "R1-dev-analyze 需求分析拆解"
-  short_description: "结合项目上下文与多轮人工讨论，整理完整需求说明、业务依赖和验收标准"
+  short_description: "调用 EGM Brainstorm 拆解与独立评审需求，形成含依赖和验收标准的中文简报"
 policy:
   allow_implicit_invocation: false

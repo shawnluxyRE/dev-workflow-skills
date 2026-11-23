@@ -7,7 +7,8 @@
 - work_dir：{{work_dir}}
 - req_dir：{{req_dir}}
 - 需求依据：{{requirements_path_and_related_ids}}
-- 计划依据：{{plan_path_and_revision}}
+- 验证路径：{{feature_map_directory_and_path_ids}}
+- 设计依据：{{architecture_and_module_design_paths}}
 - next_role：{{next_role}}
 
 ## 产物
@@ -16,7 +17,9 @@
 
 ## 验证证据
 
-{{checks_commands_actual_results_referenced_evidence_and_unverified_items}}
+<!-- 包含路径覆盖关系及路径、集成/回归、属性测试结果；属性测试失败时记录缩减后的反例与复现方式。 -->
+
+{{path_coverage_commands_actual_results_referenced_evidence_and_unverified_items}}
 
 ## 本轮决策
 
@@ -26,35 +29,35 @@
 
 ## R5 返修汇总
 
-<!-- 仅列当前待处理或待 R5 确认的返修，无则省略本节。 -->
+<!-- 仅列当前待处理或待 R5 复验的返修，无则省略本节。 -->
 
 ### {{review_issue_id}} {{review_issue_title}}
 
 - 问题依据：{{R5_handoff_reference}}
 - 处理与验证：{{fix_or_response_summary_and_validation}}
-- R5 复验与状态：{{retest_confirmation_or_followup_and_status}}
+- R5 复验与状态：{{retest_results_or_followup_and_status}}
 
 ## R3 修订汇总
 
-<!-- 仅列当前未解决或待确认的问题，无则省略本节。 -->
+<!-- 仅列需 R3 澄清或修订、尚未解决的设计问题，无则省略本节。 -->
 
-### {{plan_issue_id}} {{plan_issue_title}}
+### {{design_issue_id}} {{design_issue_title}}
 
-- 关联任务与计划依据：{{task_ids_and_plan_references}}
-- 问题与依据：{{plan_issue_evidence_and_impact}}
-- 调整请求：{{requested_plan_change}}
-- R3 回复与 R4 反馈：{{response_followup_or_confirmation_and_status}}
+- 关联需求、任务与设计：{{requirement_ids_task_ids_and_design_references}}
+- 问题与依据：{{design_issue_evidence_and_impact}}
+- 修订请求：{{requested_design_change}}
+- 回复与后续：{{response_followup_and_status}}
 
 ## R2 修订汇总
 
-<!-- 仅列当前未解决或待确认的问题，无则省略本节。区分待处理问题与已自行修正、待确认的测试错误。 -->
+<!-- 仅列需 R2 澄清或修订、尚未解决的验证路径问题，无则省略本节。 -->
 
 ### {{issue_id}} {{issue_title}}
 
-- 关联任务与产物：{{task_ids_and_artifact_paths}}
+- 关联需求、任务与路径：{{requirement_ids_task_ids_and_verification_path_references}}
 - 问题与依据：{{problem_evidence_and_impact}}
-- 处理与请求：{{requested_change_or_applied_test_fix_and_validation}}
-- R2 回复与 R4 确认：{{response_confirmation_and_status}}
+- 修订请求：{{requested_path_clarification_or_revision}}
+- 回复与后续：{{response_followup_and_status}}
 
 ## 待决事项
 
