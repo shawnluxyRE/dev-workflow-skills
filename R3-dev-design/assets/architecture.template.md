@@ -1,10 +1,9 @@
 # {{project_name}} 整体设计
 
-<!-- 跨需求维护同一份整体设计；组件图说明组件边界与依赖，模块细节引用对应文档。 -->
+<!-- 跨需求维护同一份整体设计；组件图说明组件边界与依赖，模块细节引用模块文档。章节按需裁剪。 -->
 
 - 关联需求：{{related_work_ids_and_requirement_references}}
 - 修订：{{revision}}
-- 模块文档：{{module_design_document_paths}}
 
 ## 组件图
 

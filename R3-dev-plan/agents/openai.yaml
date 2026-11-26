@@ -1,5 +1,0 @@
-interface:
-  display_name: "R3-dev-plan 概要开发规划"
-  short_description: "根据指定需求与架构设计制定概要计划，明确主要任务、依赖和开发顺序"
-policy:
-  allow_implicit_invocation: false

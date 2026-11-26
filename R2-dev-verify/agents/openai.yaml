@@ -1,0 +1,5 @@
+interface:
+  display_name: "R2-dev-verify 验证路径设计与评审"
+  short_description: "设计全面的业务验证路径，按用户指示启动 EGM Review Loop 循环评审"
+policy:
+  allow_implicit_invocation: false
