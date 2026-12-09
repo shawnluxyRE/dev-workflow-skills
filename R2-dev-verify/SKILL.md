@@ -1,6 +1,7 @@
 ---
 name: R2-dev-verify
 description: "根据选定需求和验收标准生成全面的验证路径树，按用户指示启动 egm-review-loop 循环评审并处理路径修订，仅交付文档。"
+disable-model-invocation: true
 ---
 
 # R2-dev-verify 验证路径设计与评审
@@ -33,7 +34,7 @@ R2 从用户视角划分功能与子功能，围绕用户任务、入口、操�
 
 仅创建并保留必要的额外文件，一律存入 `<req_dir>/archive/R2/`。
 
-确保项目的 `.gitignore` 中包含 `/docs/dev-workflow/**/archive/` 目录。
+确保项目的 `.gitignore` 中包含 `docs/dev-workflow/**/archive/` 目录。
 
 ## 设计验证路径树
 
@@ -52,37 +53,18 @@ R2 从用户视角划分功能与子功能，围绕用户任务、入口、操�
 
 以 `<req_dir>/feature-map/README.md` 为入口，评审范围为该目录及其子目录下的所有文档，以实际文件为准；目录外引用材料仅作为参考上下文。
 
-调用已安装的 `egm-review-loop`，使用 [feature map 评审标准](references/feature-map.md#评审标准)，将以下路径替换为实际绝对路径。以下多文档评审与修订约定替换插件默认的单文件目标解析和修订交接方式。
+读取已安装的 `egm-review-loop` Skill，在当前对话按其流程执行，以 [feature-map.md](references/feature-map.md)（重点按其中的评审标准）作为审查标准，并用以下约定覆盖其默认语言、单文件目标解析、修订交接和结束行为（将路径替换为实际绝对路径）：
 
-> 使用 $egm-review-loop 评审 <req_dir>/feature-map/ 目录及其子目录下的所有文档。
->
-> TargetFile: <req_dir>/feature-map/README.md
->
-> SemanticTarget: full file
->
-> Reviewers: [design_critic, structural]
->
-> Standards: {design_critic: <feature-map.md 的绝对路径>, structural: <同一标准路径>}
->
-> GoldfishContext: <requirements_path 及必要的项目材料路径列表>
->
-> EGM artifact directory: <req_dir>/archive/R2/review
->
-> 用中文评审、修订和交付。TargetFile 作为入口，每轮重新扫描 <req_dir>/feature-map/ 及其子目录，用实际文档清单核对 README 索引，包含索引漏列的文档。将完整目标清单与本段范围约定传给每位评审者和汇总者，读取并审查所有原文档的全文；未读取的文档记录为未完成。目录外材料仅用于参考，不属于本次评审与修订对象。
->
-> 用户指示启动后，自动执行不改变需求与验收含义的文档修订和后续评审，无需逐项、逐轮确认。默认最多 5 轮，用户指定上限时从其约定；沿用插件的收敛与修订反复判定。
->
-> 调用 egm-resolve 时，将发现按待修订原文件分组，每组传入：
->
-> - TargetFile: <该原文件的绝对路径>
-> - LineRange: <重新读取该文件后确定的相关行范围，或 full file>
-> - FindingsList: <当前文件的问题列表；跨文件问题保留共同编号及全部关联位置>
->
-> 同时向 egm-resolve 传明完整评审范围、目标清单及相关文档：修订范围仅限 <req_dir>/feature-map/ 及其子目录，按各组 TargetFile 直接修改所属原文件。完成本轮全部文件处理后，核对跨文档一致性，将各组结果合并到同一份评审报告，再开始下一轮；轮次按整目录计算。
->
-> 需要改变需求或验收含义、依赖用户补充业务决定的事项记为待决，不自行决定；未完成的评审和未解决的问题如实保留。
->
-> 结束后返回 R2，报告实际轮次、停止原因、已审文档、各评审者完成状态及遗留问题。达到上限不等于评审通过。
+- `TargetFile`：`<req_dir>/feature-map/README.md`
+- `SemanticTarget`：`full file`
+- `Reviewers`：`[design_critic, structural]`
+- `Standards`：`{design_critic: <feature-map.md 的绝对路径>, structural: <同一标准路径>}`
+- `GoldfishContext`：`<requirements_path 及必要的项目材料路径列表>`
+- `EGM artifact directory`：`<req_dir>/archive/R2/review`
+- **语言与多文档范围**：用中文评审、修订和交付。`TargetFile` 作为入口，每轮重新扫描 `<req_dir>/feature-map/` 及其子目录，用实际文档清单核对 README 索引，包含索引漏列的文档。将完整目标清单与本段范围约定传给每位评审者和汇总者，读取并审查所有原文档的全文；未读取的文档记录为未完成。目录外材料仅用于参考，不属于本次评审与修订对象。
+- **循环与自动修订**：用户指示启动后，自动执行不改变需求与验收含义的文档修订和后续评审，无需逐项、逐轮确认。默认最多 5 轮，用户指定上限时从其约定；沿用插件的收敛与修订反复判定。
+- **多文件修订交接**：执行 `egm-resolve` 时，将发现按待修订原文件分组，每组指定 `TargetFile`（原文件绝对路径）、`LineRange`（重新读取后确定的相关行范围或 `full file`）和 `FindingsList`（当前文件问题列表，跨文件问题保留共同编号及全部关联位置），同时传明完整评审范围、目标清单及相关文档。修订仅限 `<req_dir>/feature-map/` 及其子目录，直接修改所属原文件；完成本轮全部文件处理后核对跨文档一致性，合并到同一份评审报告，再开始下一轮；轮次按整目录计算。
+- **待决与结束**：需要改变需求或验收含义、依赖用户补充业务决定的事项记为待决，不自行决定；未完成的评审和未解决的问题如实保留。评审结束后报告实际轮次、停止原因、已审文档、各评审者完成状态及遗留问题。达到上限不等于评审通过。
 
 ## 交付与问题处理
 

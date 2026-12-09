@@ -20,9 +20,9 @@
 
 ## R4/R5 问题处理
 
-<!-- 按提出方 R4 或 R5 和原问题编号记录；仅列当前待处理或待回复的问题，无则省略本节。 -->
+<!-- 沿用 R4 或 R5 原编号（如 R4-R3-001、R5-R3-001）；仅列当前待处理或待回复的问题，无则省略本节。 -->
 
-### {{source_role}} / {{issue_id}} {{issue_title}}
+### {{issue_id}} {{issue_title}}
 
 - 关联需求与设计：{{requirement_and_design_references}}
 - 问题与依据：{{problem_basis_and_impact}}
@@ -37,11 +37,11 @@
 
 ## 历史摘要
 
-<!-- 每个来源角色和原编号保留一行，两项摘要各不超过 100 字；删除旧轮次标题和逐项过程。无历史内容时省略本节。 -->
+<!-- 每个原编号保留一行，两项摘要各不超过 100 字；删除旧轮次标题和逐项过程。无历史内容时省略本节。 -->
 
-| 来源角色 / 原编号 | 问题简述 | 最终状态 | 处理与验证摘要 |
+| 原编号 | 问题简述 | 最终状态 | 处理与验证摘要 |
 | --- | --- | --- | --- |
-| {{source_role}} / {{original_issue_id}} | {{issue_summary}} | {{closed_withdrawn_or_superseded}} | {{resolution_and_verification_summary}} |
+| {{original_issue_id}} | {{issue_summary}} | {{closed_withdrawn_or_superseded}} | {{resolution_and_verification_summary}} |
 
 ## 下一步
 

@@ -1,6 +1,7 @@
 ---
 name: R0-dev-coordinate
 description: "按人工指令协调开发流程中的独立对话，明确需求范围与产物路径，派发任务并跟进交接、修订和确认。"
+disable-model-invocation: true
 ---
 
 # R0-dev-coordinate 工作流协调

@@ -1,6 +1,7 @@
 ---
 name: R4-dev-implement
 description: "先按验证路径写测试，再实现代码、集成并补充属性测试，最后统一验证与修复；由主对话组织 subagents 执行。"
+disable-model-invocation: true
 ---
 
 # R4-dev-implement 开发与测试
@@ -38,7 +39,7 @@ R4 固定为一个主对话加 subagents，负责实现全部代码与测试，�
 
 1. **先写路径测试**：依据 feature-map、需求与接口契约，编写或补齐本轮范围的测试，关联验证路径编号并复用已有有效用例。
 2. **实现与集成**：路径测试编写完成后，subagents 按设计实现接口与业务逻辑；主对话汇集任务改动，完成跨模块集成。
-3. **补充 property 测试**：从需求和契约提炼关键不变量及输入范围，编写属性测试；Python 使用 [Hypothesis](https://hypothesis.readthedocs.io/en/latest/)，JS/TS 使用 [fast-check](https://fast-check.dev/docs/introduction/)。
+3. **补充 property 测试**：若需求与契约存在合适的关键不变量及输入范围，编写属性测试（项目未引入对应依赖时可直接引入）；Python 使用 [Hypothesis](https://hypothesis.readthedocs.io/en/latest/)，JS/TS 使用 [fast-check](https://fast-check.dev/docs/introduction/)。
 4. **测试执行与修复**：统一运行路径、属性及相关集成和回归测试，记录失败现象与复现方式。属性测试失败时保留缩减后的反例，并固化为回归用例。定位根因并修复后，重跑失败用例及受影响的相关测试。
 
 记录路径覆盖关系、实际执行命令、结果和未验证项，区分本轮执行与引用的既有结果。
@@ -49,7 +50,7 @@ R4 固定为一个主对话加 subagents，负责实现全部代码与测试，�
 - **验证路径问题 → R2**：路径遗漏、入口描述不准确或场景预期不清，记入交接单“R2 修订汇总”，交 R2 澄清或修订。
 - **设计问题 → R3**：架构、模块边界、接口契约或跨模块协作存在问题，记入“R3 修订汇总”，交 R3 澄清或修订。
 
-不自行改写验证路径或已确定的设计契约；只暂停受影响任务，其余任务可继续。问题往返与返修交接见 [交接规范](references/handoff.md)。
+不自行改写验证路径或已确定的设计契约。问题往返与返修交接见 [交接规范](references/handoff.md)。
 
 ## 交接
 

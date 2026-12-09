@@ -12,7 +12,7 @@
 
 <!-- 仅列当前待处理或待回复的问题，无则省略本节。 -->
 
-### {{source_role}} / {{issue_id}} {{issue_title}}
+### {{issue_id}} {{issue_title}}
 
 - 关联需求与路径：{{requirement_acceptance_and_path_references}}
 - 问题与依据：{{problem_basis_and_impact}}
@@ -27,11 +27,11 @@
 
 ## 历史摘要
 
-<!-- 固定使用表格，每个来源角色和原编号保留一行，“问题简述”和“处理与验证摘要”各不超过 100 字；删除旧轮次标题和逐项过程，新问题不得复用同一来源角色的历史编号。无历史内容时省略本节。 -->
+<!-- 固定使用表格，每个原编号保留一行，“问题简述”和“处理与验证摘要”各不超过 100 字；删除旧轮次标题和逐项过程，新问题不得复用历史编号。无历史内容时省略本节。 -->
 
-| 来源角色 / 原编号 | 问题简述 | 最终状态 | 处理与验证摘要 |
+| 原编号 | 问题简述 | 最终状态 | 处理与验证摘要 |
 | --- | --- | --- | --- |
-| {{source_role}} / {{original_issue_id}} | {{issue_summary}} | {{closed_withdrawn_or_superseded}} | {{resolution_and_verification_summary}} |
+| {{original_issue_id}} | {{issue_summary}} | {{closed_withdrawn_or_superseded}} | {{resolution_and_verification_summary}} |
 
 ## 下一步
 
