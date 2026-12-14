@@ -43,7 +43,8 @@ R3 编写模块设计文档生成索引，按用户指示评审，维护整体�
 
 - `Context File`：`<requirements_path>`、`<req_dir>/feature-map/`（目录下全部文档）、已有 `<design_dir>/architecture.md`（如有）及相关模块设计
 - `EGM artifact directory`：`<req_dir>/archive/R3/draft/<module>`
-- **语言与文档范围**：用中文讨论和交付，仅编写文档。针对 `<req_id>`，按[设计文档要求](references/design-guide.md)和 `egm-draft` 自带的 `references/design_doc.md` 模板，在 `<design_dir>/<module>.md` 中直接迭代，不另建 `design_draft.md`；`architecture.md` 仅作上下文。
+- **语言与文档范围**：用中文讨论和交付，仅编写文档。针对 `<req_id>`，按[设计文档要求](references/design-guide.md)和 `egm-draft` 自带的 `references/design_doc.md` 模板，在 `<design_dir>/<module>.md` 中直接迭代，不另建 `design_draft.md`；`architecture.md` 仅作上下文。确认豁免的极端边界写入 `Non-Goals` 或约束章节。
+- **外部与大型存量代码基线**：若设计依赖大型存量或外部宿主源码实现，草拟阶段将已核实的关键调用链、状态时序及精确文件路径/行号整理为简短代码基线摘录存入 `<req_dir>/archive/R3/`，供评审定点核查。
 - **索引与结束**：全部涉及模块完成草稿后，按[设计文档要求](references/design-guide.md)在 `<req_dir>/sitemap.md` 生成或更新当前需求的评审索引；返回模块设计文档与 `sitemap.md` 链接，等待用户指示启动评审。
 
 ## 调用 EGM Review Loop
@@ -58,9 +59,9 @@ R3 编写模块设计文档生成索引，按用户指示评审，维护整体�
 - `SemanticTarget`：`<本次需求涉及的章节或变更范围；全文均属本次需求或改动分散全篇时用 full file>`
 - `Reviewers`：`[design_critic, structural]`
 - `Standards`：`{design_critic: <design-guide.md 的绝对路径>, structural: <同一标准路径>}`
-- `GoldfishContext`：`<requirements_path、验证路径目录、已有 architecture.md（如有）、相关模块设计、egm-draft 自带模板及必要的项目材料路径列表>`
+- `GoldfishContext`：`<仅传入当前模块直接关联的 requirements_path、对应功能的验证路径文档、已有 architecture.md（如有）、有直接接口依赖的模块设计，以及最小必要源码或代码基线摘录；egm-draft 自带模板仅提供给 structural；有代码基线摘录时提示评审者优先定点核查、仅在怀疑遗漏或失真时扩展检索>`
 - `EGM artifact directory`：`<req_dir>/archive/R3/review/<module>`
-- **循环与自动修订**：用户指示启动后，对本次目标清单依次执行评审，自动应用不改变需求、验收含义与已确认设计决定的文档修订，无需逐项、逐轮确认。默认每份文档最多 5 轮，用户指定上限时从其约定；沿用插件的收敛与修订反复判定。
+- **循环、增量范围与单角色收敛**：用户指示启动后，对本次目标清单依次执行评审，自动应用不改变需求、验收含义与已确认设计决定的文档修订，无需逐项、逐轮确认。默认每份文档最多 5 轮，用户指定上限时从其约定；沿用插件的修订反复判定。当文档其余章节已连续两轮无未决 Blocker/Major、仅剩局部章节修订时，后续轮次可将 `SemanticTarget` 收窄至受修订章节及关联接口契约。单个 Reviewer 连续两轮无未决 Blocker/Major 后在后续轮次暂停；待其余 Reviewer 收敛后，仅当暂停期间发生了影响其审查维度的修改时（纯排版或链接调整不触发 `design_critic`），对改动范围补跑 1 轮终检（无新增未决 Blocker/Major 即通过）。
 - **修订边界与跨模块回溯**：执行 `egm-resolve` 时传入当前 `TargetFile`、重新读取文件后按 `SemanticTarget` 定位的 `LineRange`（改动分散多处时按范围分段或用 `full file`，仅修订本次需求相关内容）、当前范围的 `FindingsList` 及必要参考材料。修订仅限当前 `TargetFile` 的指定范围，其余材料仅供参考；涉及其他模块的问题记录关联位置，若影响本轮其他目标模块（含已审模块），将其对应范围自动重新加入本轮评审队列（受每份文档轮次上限约束），否则留待后续处理。
 - **待决与结束**：需要改变需求、验收含义或已确认设计决定的事项记为待决，由用户决定。验证路径需要澄清或修订时，按[问题处理规范](references/handoff.md)记入交接单的“R2 修订汇总”；不直接修改需求、验证路径、代码或测试。每份文档结束后记录实际轮次、停止原因、评审者完成状态及遗留问题；全部处理完后汇总结果并让用户确认。达到上限不等于评审通过。
 
