@@ -15,6 +15,8 @@
 | R4 | `R4-dev-implement/` | 先按验证路径写测试，再按设计实现代码、集成并补充属性测试，随后统一验证与修复 | 已重构 |
 | R5 | `R5-dev-review/` | 独立验收审查、证据核实与复验；项目代码和测试只读，可编写临时核验脚本 | 已重构 |
 
+辅助工具 Skill：`codex-run/` 提供通过本机 Codex CLI（`app-server --stdio`）创建或续接同 worktree、同分支、与当前对话框同名会话的通用驱动（设置 `disable-model-invocation: true`，仅显式调用）。
+
 主流程：
 
 ```mermaid
@@ -49,7 +51,7 @@ R1～R5 使用独立对话；R4 固定为一个主对话加 subagents。R1 保�
 - **保留思考空间**：明确角色边界、阶段顺序、产物、路径、模板和确认条件；局部方法留给模型判断，不随意增加实现限制或审批环节。
 - **各管自身职责**：每个 Skill 只展开自身工作、输入要求、输出要求和直接交接约定。其他角色的内部流程放在对应 Skill；接收方只需知道输入来源与处理方式。
 - **入口自包含**：R1～R5 的 `SKILL.md` 开头保留一致、简短的角色与顺序说明；R0 独立说明角色分工、调度流程和启动路径。各 Skill 不假定模型已读过本文件或其他 Skill；不要另建重复的全局流程说明文件。
-- **遵循约定的调用方式**：在 `agents/openai.yaml` 的 `policy` 下保留 `allow_implicit_invocation: false`，仅显式调用。
+- **遵循约定的调用方式**：角色 Skill（R0～R5）在 `SKILL.md` 中设置 `disable-model-invocation: true`，并在 `agents/openai.yaml` 的 `policy` 下保留 `allow_implicit_invocation: false`，仅显式调用。
 
 ## 产物与交接约定
 
