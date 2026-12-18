@@ -39,11 +39,12 @@ R3 编写模块设计文档生成索引，按用户指示评审，维护整体�
 
 ## 调用 EGM Draft
 
-先结合需求、验证路径、已有 `architecture.md` 及现有模块设计确定本次涉及的模块列表与文档名（`<design_dir>/<module>.md`）。再读取已安装的 `egm-draft` Skill 和[设计文档要求](references/design-guide.md)，在当前对话按模块逐份执行其流程，并用以下约定覆盖默认语言、路径、范围和结束行为（将路径替换为实际绝对路径）：
+先结合需求、验证路径、已有 `architecture.md` 及现有模块设计确定本次涉及的模块列表与文档名（`<design_dir>/<module>.md`）。再读取已安装的 `egm-draft` Skill 和[设计文档要求](references/design-guide.md)，在当前对话按模块逐份执行其流程，并用以下约定覆盖默认语言、路径、范围、确认门和结束行为（将路径替换为实际绝对路径）：
 
 - `Context File`：`<requirements_path>`、`<req_dir>/feature-map/`（目录下全部文档）、已有 `<design_dir>/architecture.md`（如有）及相关模块设计
 - `EGM artifact directory`：`<req_dir>/archive/R3/draft/<module>`
 - **语言与文档范围**：用中文讨论和交付，仅编写文档。针对 `<req_id>`，按[设计文档要求](references/design-guide.md)和 `egm-draft` 自带的 `references/design_doc.md` 模板，在 `<design_dir>/<module>.md` 中直接迭代，不另建 `design_draft.md`；`architecture.md` 仅作上下文。确认豁免的极端边界写入 `Non-Goals` 或约束章节。
+- **连续起草与确认门**：跳过 `egm-draft` 的常规阶段、逐节及目录确认门，按模块列表连续写完全部章节并落盘到 `<design_dir>/<module>.md`（前置简报未列备选方案时结合上下文直接补充）。仅在遇到未定案的关键架构取舍（`Author Decides Architecture`）或与前置文档的实质矛盾时暂停确认。
 - **外部与大型存量代码基线**：若设计依赖大型存量或外部宿主源码实现，草拟阶段将已核实的关键调用链、状态时序及精确文件路径/行号整理为简短代码基线摘录存入 `<req_dir>/archive/R3/`，供评审定点核查。
 - **索引与结束**：全部涉及模块完成草稿后，按[设计文档要求](references/design-guide.md)在 `<req_dir>/sitemap.md` 生成或更新当前需求的评审索引；返回模块设计文档与 `sitemap.md` 链接，等待用户指示启动评审。
 
