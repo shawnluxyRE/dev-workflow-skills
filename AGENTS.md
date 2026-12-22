@@ -8,12 +8,12 @@
 
 | 角色 | Skill 目录 | 职责 | 状态 |
 | --- | --- | --- | --- |
-| R0 | `R0-dev-coordinate/` | 按人工指令协调角色对话，维护路径、对话关系与进展，传递信息；可由 dot 或人工承担 | 已创建 |
-| R1 | `R1-dev-analyze/` | 调用 EGM Brainstorm 分析拆解需求，在需求简报中记录业务依赖和验收标准 | 已重构 |
-| R2 | `R2-dev-verify/` | 借用 [create-verification-skill 的 feature map](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md#3-seed-the-feature-map)，按选定需求和验收标准生成全面的业务验证路径树，按用户指示启动 `egm-review-loop` 循环评审；仅交付文档 | 已重构 |
-| R3 | `R3-dev-design/` | 调用 `egm-draft` 按模块编写设计文档并生成需求级评审索引，按用户指示启动 `egm-review-loop`，完成后独立维护整体设计；仅交付文档 | 已重构 |
-| R4 | `R4-dev-implement/` | 先按验证路径写测试，再按设计实现代码、集成并补充属性测试，随后统一验证与修复 | 已重构 |
-| R5 | `R5-dev-review/` | 独立验收审查、证据核实与复验；项目代码和测试只读，可编写临时核验脚本 | 已重构 |
+| R0 | `skills/R0-dev-coordinate/` | 按人工指令协调角色对话，维护路径、对话关系与进展，传递信息；可由 dot 或人工承担 | 已创建 |
+| R1 | `skills/R1-dev-analyze/` | 调用 EGM Brainstorm 分析拆解需求，在需求简报中记录业务依赖和验收标准 | 已重构 |
+| R2 | `skills/R2-dev-verify/` | 借用 [create-verification-skill 的 feature map](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md#3-seed-the-feature-map)，按选定需求和验收标准生成全面的业务验证路径树，按用户指示启动 `egm-review-loop` 循环评审；仅交付文档 | 已重构 |
+| R3 | `skills/R3-dev-design/` | 调用 `egm-draft` 按模块编写设计文档并生成需求级评审索引，按用户指示启动 `egm-review-loop`，完成后独立维护整体设计；仅交付文档 | 已重构 |
+| R4 | `skills/R4-dev-implement/` | 先按验证路径写测试，再按设计实现代码、集成并补充属性测试，随后统一验证与修复 | 已重构 |
+| R5 | `skills/R5-dev-review/` | 独立验收审查、证据核实与复验；项目代码和测试只读，可编写临时核验脚本 | 已重构 |
 
 辅助工具 Skill：`codex-run/` 提供通过本机 Codex CLI（`app-server --stdio`）创建或续接同 worktree、同分支、与当前对话框同名会话的通用驱动（设置 `disable-model-invocation: true`，仅显式调用）。
 

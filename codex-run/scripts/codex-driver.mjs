@@ -222,6 +222,14 @@ function isExistingFile(filePath) {
   }
 }
 
+function isExistingDirectory(dirPath) {
+  try {
+    return fs.statSync(dirPath).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
 function isExecutableFile(filePath) {
   if (!isExistingFile(filePath)) return false;
   if (process.platform === "win32") return /\.exe$/i.test(filePath);
@@ -355,22 +363,112 @@ function buildSanitizedChildEnv(baseEnv) {
   return clean;
 }
 
-function resolveSkill(spec) {
-  const cleaned = spec.trim().replace(/^\$/, "");
-  let skillPath;
-  if (cleaned.includes("/") || cleaned.includes("\\") || cleaned.toLowerCase().endsWith(".md")) {
-    skillPath = path.resolve(cleaned);
-    if (fs.existsSync(skillPath) && fs.statSync(skillPath).isDirectory()) {
-      skillPath = path.join(skillPath, "SKILL.md");
+function isValidBareSkillName(name) {
+  if (!name || name === "." || name === "..") return false;
+  if (name.trim() !== name || /\s/.test(name)) return false;
+  if (/^\.+$/.test(name) || name.endsWith(".")) return false;
+  if (/[\\/:*?"<>|$\x00-\x1f\x7f]/.test(name)) return false;
+  if (path.basename(name) !== name) return false;
+  return true;
+}
+
+function collectSkillMatchesUnderRoot(rootDir, skillName, maxDepth = 3) {
+  const matches = new Map();
+  const visitedDirs = new Map();
+
+  function walk(dir, depth) {
+    if (depth > maxDepth) return;
+    let realDir;
+    try {
+      if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return;
+      realDir = fs.realpathSync(dir);
+    } catch {
+      return;
     }
-  } else {
-    const codexCandidate = path.join(os.homedir(), ".codex", "skills", cleaned, "SKILL.md");
-    const agyCandidate = path.join(os.homedir(), ".gemini", "config", "skills", cleaned, "SKILL.md");
-    skillPath = isExistingFile(codexCandidate) ? codexCandidate : agyCandidate;
+    const prevDepth = visitedDirs.get(realDir);
+    if (prevDepth !== undefined && prevDepth <= depth) return;
+    visitedDirs.set(realDir, depth);
+
+    if (prevDepth === undefined) {
+      const candidate = path.join(dir, skillName, "SKILL.md");
+      if (isExistingFile(candidate)) {
+        try {
+          const realFile = fs.realpathSync(candidate);
+          if (!matches.has(realFile)) matches.set(realFile, candidate);
+        } catch {
+          const resolved = path.resolve(candidate);
+          if (!matches.has(resolved)) matches.set(resolved, candidate);
+        }
+      }
+    }
+    if (depth === maxDepth) return;
+
+    let entries;
+    try {
+      entries = fs.readdirSync(dir);
+    } catch {
+      return;
+    }
+    for (const entryName of entries) {
+      if (entryName === ".git" || entryName === "node_modules") continue;
+      walk(path.join(dir, entryName), depth + 1);
+    }
   }
 
-  if (!isExistingFile(skillPath)) {
-    throw new Error(`Skill file not found for "${spec}": checked ${skillPath}`);
+  walk(rootDir, 0);
+  return [...matches.values()];
+}
+
+function resolveSkill(spec) {
+  const raw = spec.trim();
+  const isExplicitPath =
+    raw.includes("/") || raw.includes("\\") || raw.toLowerCase().endsWith(".md");
+  let skillPath = null;
+  if (isExplicitPath) {
+    skillPath = path.resolve(raw);
+    if (isExistingDirectory(skillPath)) {
+      skillPath = path.join(skillPath, "SKILL.md");
+    } else if (path.basename(skillPath) !== "SKILL.md") {
+      throw new Error(
+        `Invalid --skill path "${spec}": explicit skill path must be an existing directory or a SKILL.md file.`
+      );
+    }
+    if (!isExistingFile(skillPath)) {
+      throw new Error(`Skill file not found for "${spec}": checked ${skillPath}`);
+    }
+  } else {
+    const cleaned = raw.replace(/^\$/, "");
+    if (!isValidBareSkillName(cleaned)) {
+      throw new Error(
+        `Invalid --skill name "${spec}". Expected a valid Codex skill name or an explicit SKILL.md path.`
+      );
+    }
+    const codexHome =
+      process.env.CODEX_HOME && path.isAbsolute(process.env.CODEX_HOME)
+        ? process.env.CODEX_HOME
+        : path.join(os.homedir(), ".codex");
+    const codexSkillsRoot = path.join(codexHome, "skills");
+    const codexDirect = path.join(codexSkillsRoot, cleaned, "SKILL.md");
+
+    if (isExistingFile(codexDirect)) {
+      skillPath = codexDirect;
+    } else {
+      const codexMatches = collectSkillMatchesUnderRoot(codexSkillsRoot, cleaned, 3);
+      if (codexMatches.length > 1) {
+        throw new Error(
+          `Ambiguous Codex skill "${spec}" matched multiple files: ${codexMatches.join(", ")}. Pass an explicit SKILL.md path.`
+        );
+      }
+      if (codexMatches.length === 1) {
+        skillPath = codexMatches[0];
+      }
+    }
+
+    if (!skillPath) {
+      throw new Error(
+        `Skill file not found for "${spec}": checked ${codexSkillsRoot} (including subdirectories)`
+      );
+    }
   }
 
   const head = fs.readFileSync(skillPath, "utf8").slice(0, 1000);
@@ -919,18 +1017,37 @@ async function main() {
       return knownSubagentThreadIds.has(threadId);
     }
 
-    function registerSubagentFromItem(item) {
+    const TRUSTABLE_COLLAB_TOOLS = new Set([
+      "spawnAgent",
+      "resumeAgent",
+      "sendInput",
+      "sendMessage",
+      "followupTask",
+    ]);
+    const TRUSTABLE_SUBAGENT_ACTIVITY_KINDS = new Set(["started", "interacted"]);
+
+    function registerSubagentFromItem(item, { completed = false } = {}) {
       if (!item || typeof item !== "object") return;
-      if (item.type === "collabAgentToolCall" && Array.isArray(item.receiverThreadIds)) {
+      if (item.type === "collabAgentToolCall") {
+        if (!completed || item.status !== "completed" || !TRUSTABLE_COLLAB_TOOLS.has(item.tool)) {
+          return;
+        }
+        if (!Array.isArray(item.receiverThreadIds)) return;
+        const states = item.agentsStates && typeof item.agentsStates === "object" ? item.agentsStates : null;
         for (const tid of item.receiverThreadIds) {
-          if (typeof tid === "string" && tid && tid !== primaryThreadId) {
-            knownSubagentThreadIds.add(tid);
-          }
+          if (typeof tid !== "string" || !tid || tid === primaryThreadId) continue;
+          const agentStatus = states?.[tid]?.status;
+          if (agentStatus === "notFound" || agentStatus === "shutdown") continue;
+          knownSubagentThreadIds.add(tid);
         }
-      } else if (item.type === "subAgentActivity" && typeof item.agentThreadId === "string" && item.agentThreadId) {
-        if (item.agentThreadId !== primaryThreadId) {
-          knownSubagentThreadIds.add(item.agentThreadId);
-        }
+      } else if (
+        item.type === "subAgentActivity" &&
+        TRUSTABLE_SUBAGENT_ACTIVITY_KINDS.has(item.kind) &&
+        typeof item.agentThreadId === "string" &&
+        item.agentThreadId &&
+        item.agentThreadId !== primaryThreadId
+      ) {
+        knownSubagentThreadIds.add(item.agentThreadId);
       }
     }
 
@@ -1060,7 +1177,7 @@ async function main() {
         if (!isMain && !isSub) return;
         const tag = isMain ? "main" : `sub:${String(params?.threadId || "").slice(-6)}`;
         const item = params?.item || {};
-        registerSubagentFromItem(item);
+        registerSubagentFromItem(item, { completed: false });
         if (item.type === "commandExecution") {
           logLine(`${tag}:cmd_start`, String(item.command || "").slice(0, 180));
           writeStatus(`${tag}:cmd_start`);
@@ -1077,7 +1194,7 @@ async function main() {
         if (!isMain && !isSub) return;
         const tag = isMain ? "main" : `sub:${String(params?.threadId || "").slice(-6)}`;
         const item = params?.item || {};
-        registerSubagentFromItem(item);
+        registerSubagentFromItem(item, { completed: true });
         if (item.type === "agentMessage" && isMain) {
           const text =
             (typeof item.text === "string" && item.text) ||

@@ -38,7 +38,7 @@ node "<codex-run_dir>\scripts\codex-driver.mjs" `
 | `--resume <id_or_name>` | 续接当前 `--cwd` 下的已有 Codex 会话（默认保留原会话标题）。按名称续接会分页检索并严格匹配同目录与当前分支（优先使用 Git 实际分支），跨目录、跨分支或同名歧义直接报错；按 UUID 续接严格校验同目录，允许同一 worktree 后续切换分支并将差异记入 `status.json` 的 `resumeBranchNote`。 |
 | `--model` / `--effort` | 默认 `gpt-6.3-astra` / `max`，在 `thread/start` 与 `turn/start` 双层锁定并强校验实际生效配置。 |
 | `--access <mode>` | `full`（默认，`danger-full-access` + `approvalPolicy: never`，仅该组合在配置验通后对当前 turn 及其子线程放行审批回调）、`workspace-write` 或 `read-only`（校验禁网，收到越权审批回调时自动 `decline`）。 |
-| `--skill <name_or_path>` | 可重复传入；自动解析 `~/.codex/skills/<name>/SKILL.md` 并以结构化 `skill` 输入项注入首轮上下文。 |
+| `--skill <name_or_path>` | 可重复传入；自动从 `~/.codex/skills/`（含子目录）解析 `SKILL.md` 并以结构化 `skill` 输入项注入首轮上下文。 |
 | `--out-dir <dir>` | 建议不同任务/轮次使用独立目录；脚本启动即加锁防并发、分配 `runId` 并清理旧 `final_message.md`，原子写入 `status.json`（含 `runId`、`lastHeartbeatAt`、`lastActivityAt`、生效配置与 `hasFinalMessage`），`final_message.md` 仅写入主线程当前 turn 的最终回复。 |
 
 ## 巡检与结果回收
