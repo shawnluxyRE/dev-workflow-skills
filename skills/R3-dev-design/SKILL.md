@@ -52,18 +52,18 @@ R3 编写模块设计文档生成索引，按用户指示评审，维护整体�
 
 每次评审须收到用户明确指示后启动，启动后自动执行本次循环内的文档修订与复审。
 
-根据选定需求读取 `<req_dir>/sitemap.md`，核对其中的模块设计文档及实际文件并去重，逐份执行评审；共享模块文档仅聚焦本次需求相关变更。其他非目标文档仅作为参考，不纳入评审或自动修订。
+根据选定需求读取 `<req_dir>/sitemap.md`，核对其中的模块设计文档及实际文件并去重，作为本次评审目标清单；共享模块文档仅聚焦本次需求相关变更。其他非目标文档仅作为参考，不纳入评审或自动修订。
 
 读取已安装的 `egm-review-loop` Skill，在当前对话按其流程执行，以 [design-guide.md](references/design-guide.md)（重点按其中的评审标准）作为审查标准，并用以下约定覆盖默认语言、范围和结束行为（路径替换为实际绝对路径，每份文档独立使用报告目录）：
 
 - `TargetFile`：`<当前模块设计文档的绝对路径>`
 - `SemanticTarget`：`<本次需求涉及的章节或变更范围；全文均属本次需求或改动分散全篇时用 full file>`
-- `Reviewers`：`[design_critic, structural]`
-- `Standards`：`{design_critic: <design-guide.md 的绝对路径>, structural: <同一标准路径>}`
+- `Reviewers`：`[design_critic, structural, implementation_readiness]`
+- `Standards`：`{design_critic: <design-guide.md 的绝对路径>, structural: <同一标准路径>, implementation_readiness: <同一标准路径>}`
 - `GoldfishContext`：`<仅传入当前模块直接关联的 requirements_path、对应功能的验证路径文档、已有 architecture.md（如有）、有直接接口依赖的模块设计，以及最小必要源码或代码基线摘录；egm-draft 自带模板仅提供给 structural；有代码基线摘录时提示评审者优先定点核查、仅在怀疑遗漏或失真时扩展检索>`
 - `EGM artifact directory`：`<req_dir>/archive/R3/review/<module>`
-- **循环、增量范围与单角色收敛**：用户指示启动后，对本次目标清单依次执行评审，自动应用不改变需求、验收含义与已确认设计决定的文档修订，无需逐项、逐轮确认。默认每份文档最多 5 轮，用户指定上限时从其约定；沿用插件的修订反复判定。当文档其余章节已连续两轮无未决 Blocker/Major、仅剩局部章节修订时，后续轮次可将 `SemanticTarget` 收窄至受修订章节及关联接口契约。单个 Reviewer 连续两轮无未决 Blocker/Major 后在后续轮次暂停；待其余 Reviewer 收敛后，仅当暂停期间发生了影响其审查维度的修改时（纯排版或链接调整不触发 `design_critic`），对改动范围补跑 1 轮终检（无新增未决 Blocker/Major 即通过）。
-- **修订边界与跨模块回溯**：执行 `egm-resolve` 时传入当前 `TargetFile`、重新读取文件后按 `SemanticTarget` 定位的 `LineRange`（改动分散多处时按范围分段或用 `full file`，仅修订本次需求相关内容）、当前范围的 `FindingsList` 及必要参考材料。修订仅限当前 `TargetFile` 的指定范围，其余材料仅供参考；涉及其他模块的问题记录关联位置，若影响本轮其他目标模块（含已审模块），将其对应范围自动重新加入本轮评审队列（受每份文档轮次上限约束），否则留待后续处理。
+- **多模块并发与收敛**：用户指示启动后按轮次推进：每轮并发派发所有未收敛模块的活跃评审者（按各自 `TargetFile`、`GoldfishContext` 与报告目录独立执行；多模块优先每模块 1 个 `egm-synthesizer`，宿主不支持嵌套或模块较多时每批并发 3～4 个模块）；收齐本轮报告后，主对话先统一对齐跨模块契约，再逐份自动应用不改变需求、验收含义与已确认设计决定的修订，无需逐项、逐轮确认。各文档独立计轮次（默认最多 5 轮，用户指定上限时从其约定）与收敛状态，沿用插件的修订反复判定；已收敛模块移出后续并发列表。当文档其余章节已连续两轮无未决 Blocker/Major、仅剩局部章节修订时，后续轮次可将 `SemanticTarget` 收窄至受修订章节及关联接口契约。单个 Reviewer 连续两轮无未决 Blocker/Major 后在后续轮次暂停；待该文档其余 Reviewer 收敛后，仅当暂停期间发生了影响其审查维度的修改时（纯排版或链接调整不触发 `design_critic` 与 `implementation_readiness`），对改动范围补跑 1 轮终检（无新增未决 Blocker/Major 即通过）。
+- **修订边界与跨模块回溯**：按模块逐份执行 `egm-resolve`，传入当前 `TargetFile`、重新读取文件后按 `SemanticTarget` 定位的 `LineRange`（改动分散多处时按范围分段或用 `full file`，仅修订本次需求相关内容）、当前范围的 `FindingsList` 及必要参考材料。修订仅限目标清单内对应模块的指定范围，非目标文档仅供参考；涉及其他模块的问题记录关联位置，若影响本轮其他目标模块（含已收敛模块），一并同步契约并将受影响范围重新加入下一轮并发评审（受每份文档轮次上限约束），否则留待后续处理。
 - **待决与结束**：需要改变需求、验收含义或已确认设计决定的事项记为待决，由用户决定。验证路径需要澄清或修订时，按[问题处理规范](references/handoff.md)记入交接单的“R2 修订汇总”；不直接修改需求、验证路径、代码或测试。每份文档结束后记录实际轮次、停止原因、评审者完成状态及遗留问题；全部处理完后汇总结果并让用户确认。达到上限不等于评审通过。
 
 ## 维护整体设计
